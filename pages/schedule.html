@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reflex 360 | Programación</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/flow.css" />
+	</head>
+	<body class="app-page">
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar">
+				<div class="sidebar__brand">
+					<a href="dashboard.html"><span class="brand-mark">R</span><span class="sidebar__brand-text">REFLEX 360</span></a>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large">LM</span>
+					<div class="sidebar__profile-copy">
+						<strong id="sidebar-user-name">Lucía Morales</strong><span id="sidebar-user-role">Visitador médico</span>
+					</div>
+				</div>
+				<nav class="sidebar__nav">
+					<a class="nav-item" href="dashboard.html"
+						><span class="nav-item__icon fa fa-dashboard"></span><span class="nav-item__text">Resumen</span></a
+					><a class="nav-item" href="clients.html"
+						><span class="nav-item__icon fa fa-users"></span><span class="nav-item__text">Clientes</span></a
+					><a class="nav-item is-active" href="schedule.html" aria-current="page"
+						><span class="nav-item__icon fa fa-calendar"></span><span class="nav-item__text">Programación</span></a
+					>
+					<a class="nav-item" href="contacts.html"><span class="nav-item__icon fa fa-calendar-check-o"></span><span class="nav-item__text">Contactos realizados</span></a>
+					<a class="nav-item" href="visitador-requests.html"><span class="nav-item__icon fa fa-file-text-o"></span><span class="nav-item__text">Solicitudes</span></a>
+					<a class="nav-item" href="reports.html"><span class="nav-item__icon fa fa-download"></span><span class="nav-item__text">Reportes</span></a>
+				</nav>
+				<div class="sidebar__footer"><a class="nav-item" href="coming-soon.html?module=Mi%20perfil"><span class="nav-item__icon fa fa-user"></span><span class="nav-item__text">Mi perfil</span></a><button class="nav-item nav-item--button" type="button" id="reset-demo"><span class="nav-item__icon fa fa-refresh"></span><span class="nav-item__text">Reiniciar demo</span></button></div>
+			</aside>
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir navegación">
+							<span class="hamburger"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider"></span
+							><span class="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+				</header>
+				<main class="main-content">
+					<section class="supervision-banner" id="supervision-banner" hidden aria-label="Contexto de supervisión"></section>
+					<div class="page-heading">
+						<div>
+							<p class="eyebrow">Agenda del visitador</p>
+							<h1>Programación</h1>
+							<p>Compromisos programados para el ciclo vigente.</p>
+						</div>
+					</div>
+					<div class="schedule-toolbar">
+						<div class="segmented-control" aria-label="Vista de programación"><button class="is-active" type="button" data-schedule-view="week">Semanal</button><button type="button" data-schedule-view="month">Mensual</button></div>
+						<span class="field-help" id="schedule-view-label">Semana del 16 al 20 de junio</span>
+					</div>
+					<div class="schedule-list" id="schedule-list"></div>
+					<footer class="app-footer">Creado por Jean Jara</footer>
+				</main>
+			</div>
+		</div>
+		<div class="modal-backdrop" id="appointment-info-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true" aria-labelledby="appointment-info-title">
+				<header class="flow-modal__header"><h2 id="appointment-info-title">Información compromiso</h2><button class="icon-button" type="button" data-close-appointment-modal aria-label="Cerrar"><span class="fa fa-times"></span></button></header>
+				<div class="flow-modal__body appointment-information" id="appointment-information"></div>
+				<footer class="flow-modal__footer"><button class="button button--danger" type="button" id="delete-appointment">Borrar programación</button><a class="button button--secondary" id="appointment-profile" href="#">Ir al perfil del cliente</a><button class="button button--primary" type="button" data-close-appointment-modal>Cerrar</button></footer>
+			</section>
+		</div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/schedule.js"></script>
+	</body>
+</html>

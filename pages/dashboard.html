@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Resumen del Visitador médico en Reflex 360" />
+		<title>Reflex 360 | Resumen</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/dashboard.css" />
+	</head>
+	<body class="app-page" data-page="dashboard">
+		<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+				<div class="sidebar__brand">
+					<a href="dashboard.html" aria-label="Ir a Resumen de Reflex 360"
+						><span class="brand-mark" aria-hidden="true">R</span><span class="sidebar__brand-text">REFLEX 360</span></a
+					>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large" aria-hidden="true">LM</span>
+					<div class="sidebar__profile-copy">
+						<strong id="sidebar-user-name">Lucía Morales</strong><span id="sidebar-user-role">Visitador médico</span>
+					</div>
+				</div>
+				<nav class="sidebar__nav" aria-label="Módulos del Visitador médico">
+					<a class="nav-item is-active" href="dashboard.html" aria-current="page" data-tooltip="Resumen"
+						><span class="nav-item__icon fa fa-dashboard" aria-hidden="true"></span
+						><span class="nav-item__text">Resumen</span></a
+					>
+					<a class="nav-item" href="clients.html" data-tooltip="Clientes"
+						><span class="nav-item__icon fa fa-users" aria-hidden="true"></span
+						><span class="nav-item__text">Clientes</span></a
+					>
+					<a class="nav-item" href="schedule.html" data-tooltip="Programación"
+						><span class="nav-item__icon fa fa-calendar" aria-hidden="true"></span
+						><span class="nav-item__text">Programación</span></a
+					>
+					<a class="nav-item" href="contacts.html" data-tooltip="Contactos realizados"
+						><span class="nav-item__icon fa fa-calendar-check-o" aria-hidden="true"></span
+						><span class="nav-item__text">Contactos realizados</span></a
+					>
+					<a class="nav-item" href="visitador-requests.html" data-tooltip="Solicitudes"
+						><span class="nav-item__icon fa fa-file-text-o" aria-hidden="true"></span
+						><span class="nav-item__text">Solicitudes</span></a
+					>
+					<a class="nav-item" href="reports.html" data-tooltip="Reportes"
+						><span class="nav-item__icon fa fa-download" aria-hidden="true"></span
+						><span class="nav-item__text">Reportes</span></a
+					>
+				</nav>
+				<div class="sidebar__footer">
+					<a class="nav-item" href="coming-soon.html?module=Mi%20perfil" data-tooltip="Perfil"
+						><span class="nav-item__icon fa fa-user" aria-hidden="true"></span
+						><span class="nav-item__text">Mi perfil</span></a
+					>
+					<button class="nav-item nav-item--button" type="button" id="reset-demo" data-tooltip="Reiniciar datos de demo">
+						<span class="nav-item__icon fa fa-refresh" aria-hidden="true"></span
+						><span class="nav-item__text">Reiniciar demo</span>
+					</button>
+				</div>
+			</aside>
+
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button
+							class="icon-button"
+							id="sidebar-toggle"
+							type="button"
+							aria-label="Abrir navegación"
+							aria-controls="sidebar"
+							aria-expanded="true"
+							data-tooltip="Contraer navegación"
+						>
+							<span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider" aria-hidden="true"></span
+							><span class="cycle-pill" id="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+					<div class="topbar__actions">
+						<button
+							class="icon-button notification-button"
+							type="button"
+							aria-label="Ver alertas globales"
+							aria-haspopup="true"
+							aria-expanded="false"
+							id="alerts-toggle"
+							data-tooltip="Alertas"
+						>
+							<span class="material-icon fa fa-bell-o" aria-hidden="true"></span
+							><span class="notification-dot" id="notification-dot"></span>
+						</button>
+						<div class="popover" id="alerts-popover" hidden role="dialog" aria-label="Alertas activas">
+							<p class="popover__title">Alertas activas</p>
+							<div id="alerts-popover-content"></div>
+						</div>
+					</div>
+				</header>
+
+				<main class="main-content" id="main-content">
+					<div class="page-heading">
+						<div>
+							<p class="eyebrow">Ciclo vigente</p>
+							<h1>Resumen</h1>
+							<p>Revisa el avance del ciclo y consulta tu cardex para planificar la jornada.</p>
+						</div>
+					</div>
+
+					<section class="cycle-summary panel" aria-labelledby="cycle-summary-title">
+						<header class="cycle-summary__header">
+							<div>
+								<p class="eyebrow">Avance del ciclo</p>
+								<h2 id="cycle-summary-title">Metas de contacto</h2>
+							</div>
+							<div class="cycle-summary__actions">
+								<span class="cycle-summary__cycle-end"
+									><span class="fa fa-calendar-check-o" aria-hidden="true"></span> Ciclo vigente hasta el 30 de junio de
+									2026</span
+								>
+								<div class="place-filter" role="group" aria-label="Filtrar indicadores por lugar">
+									<span>Lugar:</span
+									><button class="segment-button is-active" type="button" data-place-filter="Todos" aria-pressed="true">
+										Todo</button
+									><button class="segment-button" type="button" data-place-filter="Consulta" aria-pressed="false">
+										Consulta</button
+									><button class="segment-button" type="button" data-place-filter="Farmacia" aria-pressed="false">
+										Farmacia
+									</button>
+								</div>
+							</div>
+						</header>
+						<div class="cycle-summary__primary" id="cycle-primary-metrics" aria-busy="true"></div>
+						<div class="cycle-summary__secondary" id="cycle-secondary-metrics" aria-busy="true"></div>
+					</section>
+
+					<div class="follow-up-stack">
+						<section class="panel compact-panel" aria-labelledby="birthday-title">
+							<header class="compact-panel__header">
+								<div>
+									<p class="eyebrow">Próximos días</p>
+									<h2 id="birthday-title">Cumpleaños</h2>
+								</div>
+							</header>
+							<div id="birthday-list"></div>
+							<footer class="compact-panel__footer">
+								<button class="text-link modal-trigger" type="button" data-open-modal="birthday-modal">Ver todos</button>
+							</footer>
+						</section>
+						<section class="panel compact-panel" aria-labelledby="reminders-title">
+							<header class="compact-panel__header">
+								<div>
+									<p class="eyebrow">Seguimiento</p>
+									<h2 id="reminders-title">Recordatorios Pendientes</h2>
+								</div>
+							</header>
+							<div id="reminder-list"></div>
+							<footer class="compact-panel__footer">
+								<button class="text-link modal-trigger" type="button" data-open-modal="reminders-modal">Ver todos</button>
+							</footer>
+						</section>
+					</div>
+
+					<section class="cardex-section panel" aria-labelledby="cardex-title">
+						<header class="panel__header cardex-section__header">
+							<div>
+								<p class="eyebrow">Cardex asignado</p>
+								<h2 id="cardex-title">Frecuencias</h2>
+								<p class="panel__description">Seis ciclos anteriores y avance del ciclo vigente.</p>
+							</div>
+						</header>
+						<div class="cardex-controls" aria-label="Filtros del cardex">
+							<label class="search-field"
+								><span class="material-icon fa fa-search" aria-hidden="true"></span
+								><span class="sr-only">Buscar Cliente por nombre</span
+								><input class="field-input" id="cardex-search" type="search" placeholder="Buscar por nombre"
+							/></label>
+							<label
+								><span class="sr-only">Filtrar por categoría</span
+								><select class="field-select" id="cardex-category">
+									<option value="Todas">Todas las categorías</option>
+									<option value="VIP">Categoría VIP</option>
+									<option value="A">Categoría A</option>
+								</select></label
+							>
+						</div>
+						<div class="cardex-table" role="table" aria-label="Frecuencias del cardex">
+							<div class="cardex-table__header" role="row">
+								<span role="columnheader">Nombre</span><span role="columnheader">Categoría</span
+								><span role="columnheader">C3 2025</span><span role="columnheader">C4 2025</span
+								><span role="columnheader">C5 2025</span><span role="columnheader">C6 2025</span
+								><span role="columnheader">C1 2026</span><span role="columnheader">C2 2026</span
+								><span class="is-current" role="columnheader">C3 2026</span><span role="columnheader">Total visitas</span>
+							</div>
+							<div class="cardex-list" id="cardex-list" aria-live="polite"></div>
+						</div>
+						<nav class="cardex-pagination" id="cardex-pagination" aria-label="Paginación de frecuencias"></nav>
+					</section>
+				</main>
+				<footer class="app-footer">Creado por Jean Jara</footer>
+			</div>
+		</div>
+		<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+		<div class="modal-backdrop" id="birthday-modal" hidden>
+			<section
+				class="dashboard-modal dashboard-modal--birthday"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="birthday-modal-title"
+			>
+				<header class="dashboard-modal__header">
+					<h2 id="birthday-modal-title">
+						<span class="fa fa-birthday-cake" aria-hidden="true"></span> Próximos Cumpleaños (7 días)
+					</h2>
+					<button class="modal-close" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times" aria-hidden="true"></span>
+					</button>
+				</header>
+				<div class="dashboard-modal__body">
+					<div class="modal-table-wrap">
+						<table class="modal-table">
+							<thead>
+								<tr>
+									<th>Nombre profesional</th>
+									<th>Fecha cumpleaños</th>
+									<th>Días faltantes</th>
+								</tr>
+							</thead>
+							<tbody id="birthday-modal-list"></tbody>
+						</table>
+					</div>
+				</div>
+				<footer class="dashboard-modal__footer">
+					<button class="button button--secondary" type="button" data-close-modal>Cerrar</button>
+				</footer>
+			</section>
+		</div>
+		<div class="modal-backdrop" id="reminders-modal" hidden>
+			<section
+				class="dashboard-modal dashboard-modal--reminders"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="reminders-modal-title"
+			>
+				<header class="dashboard-modal__header">
+					<h2 id="reminders-modal-title">
+						<span class="fa fa-bell-o" aria-hidden="true"></span> Recordatorios por realizar
+					</h2>
+					<button class="modal-close" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times" aria-hidden="true"></span>
+					</button>
+				</header>
+				<div class="dashboard-modal__filters">
+					<label class="search-field"
+						><span class="material-icon fa fa-search" aria-hidden="true"></span
+						><span class="sr-only">Buscar recordatorio</span
+						><input class="field-input" id="reminder-modal-search" type="search" placeholder="Buscar recordatorios" /></label
+					><label
+						><span class="sr-only">Filtrar por prioridad</span
+						><select class="field-select" id="reminder-modal-priority">
+							<option value="Todas">Todas las prioridades</option>
+							<option value="Urgente">Urgente</option>
+							<option value="Alta">Alta</option>
+							<option value="Normal">Normal</option>
+						</select></label
+					>
+				</div>
+				<div class="dashboard-modal__body">
+					<div class="modal-table-wrap">
+						<table class="modal-table modal-table--reminders">
+							<thead>
+								<tr>
+									<th>Prioridad</th>
+									<th>Nombre</th>
+									<th>Profesional</th>
+									<th>Añadido</th>
+									<th>Término</th>
+									<th>Nota</th>
+									<th>Acciones</th>
+								</tr>
+							</thead>
+							<tbody id="reminders-modal-list"></tbody>
+						</table>
+					</div>
+				</div>
+				<footer class="dashboard-modal__footer">
+					<button class="button button--secondary" type="button" data-close-modal>Cerrar</button>
+				</footer>
+			</section>
+		</div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/dashboard.js"></script>
+	</body>
+</html>

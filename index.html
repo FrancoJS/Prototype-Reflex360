@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Demo navegable de Reflex 360">
+    <title>Reflex 360 | Acceso a demo</title>
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/pages/access.css">
+</head>
+<body class="access-page">
+    <main class="access-shell">
+        <a class="skip-link" href="#role-selector">Saltar a selección de rol</a>
+        <section class="access-card" aria-labelledby="access-title">
+            <div class="brand-lockup" aria-label="Reflex 360">
+                <span class="brand-mark" aria-hidden="true">R</span>
+                <span>REFLEX 360</span>
+            </div>
+            <header class="access-heading">
+                <h1 id="access-title">Reflex 360</h1>
+                <p>Selecciona un perfil para ingresar a la demo.</p>
+            </header>
+
+            <form id="role-selector" class="role-selector" novalidate>
+                <fieldset>
+                    <legend>Perfil</legend>
+                    <label class="role-option is-selected">
+                        <input type="radio" name="role" value="visitador" checked>
+                        <span class="role-option__marker" aria-hidden="true">VM</span>
+                        <span class="role-option__body">
+                            <strong>Visitador médico</strong>
+                            <small>Acceso a tu cartera y seguimiento.</small>
+                        </span>
+                        <span class="role-option__check" aria-hidden="true"></span>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="supervisor">
+                        <span class="role-option__marker" aria-hidden="true">S</span>
+                        <span class="role-option__body">
+                            <strong>Supervisor</strong>
+                            <small>Seguimiento del equipo y solicitudes.</small>
+                        </span>
+                        <span class="role-option__check" aria-hidden="true"></span>
+                    </label>
+                </fieldset>
+
+                <button class="button button--primary button--wide" type="submit">
+                    Entrar a la demo
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="scripts/mock-data.js"></script>
+    <script src="scripts/session.js"></script>
+    <script src="scripts/navigation.js"></script>
+</body>
+</html>

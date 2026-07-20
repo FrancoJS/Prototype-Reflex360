@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reflex 360 | Perfil de Cliente</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/flow.css" />
+	</head>
+	<body class="app-page">
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar">
+				<div class="sidebar__brand">
+					<a href="dashboard.html"><span class="brand-mark">R</span><span class="sidebar__brand-text">REFLEX 360</span></a>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large">LM</span>
+					<div class="sidebar__profile-copy">
+						<strong id="sidebar-user-name">Lucía Morales</strong><span id="sidebar-user-role">Visitador médico</span>
+					</div>
+				</div>
+				<nav class="sidebar__nav">
+					<a class="nav-item" href="dashboard.html"
+						><span class="nav-item__icon fa fa-dashboard"></span><span class="nav-item__text">Resumen</span></a
+					><a class="nav-item is-active" href="clients.html"
+						><span class="nav-item__icon fa fa-users"></span><span class="nav-item__text">Clientes</span></a
+					><a class="nav-item" href="schedule.html"
+						><span class="nav-item__icon fa fa-calendar"></span><span class="nav-item__text">Programación</span></a
+					>
+					<a class="nav-item" href="contacts.html"><span class="nav-item__icon fa fa-calendar-check-o"></span><span class="nav-item__text">Contactos realizados</span></a>
+					<a class="nav-item" href="visitador-requests.html"><span class="nav-item__icon fa fa-file-text-o"></span><span class="nav-item__text">Solicitudes</span></a>
+					<a class="nav-item" href="reports.html"><span class="nav-item__icon fa fa-download"></span><span class="nav-item__text">Reportes</span></a>
+				</nav>
+				<div class="sidebar__footer"><a class="nav-item" href="coming-soon.html?module=Mi%20perfil"><span class="nav-item__icon fa fa-user"></span><span class="nav-item__text">Mi perfil</span></a><button class="nav-item nav-item--button" type="button" id="reset-demo"><span class="nav-item__icon fa fa-refresh"></span><span class="nav-item__text">Reiniciar demo</span></button></div>
+			</aside>
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir navegación">
+							<span class="hamburger"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider"></span
+							><span class="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+				</header>
+				<main class="main-content">
+					<section class="supervision-banner" id="supervision-banner" hidden aria-label="Contexto de supervisión"></section>
+					<nav class="breadcrumbs">
+						<a href="clients.html">Clientes</a><span>/</span><span id="breadcrumb-client">Perfil</span>
+					</nav>
+					<section class="profile-header panel">
+						<div class="profile-identity">
+							<span class="avatar avatar--large" id="client-initials">CR</span>
+							<div>
+								<p class="eyebrow">Cliente</p>
+								<h1 id="client-name">Cargando...</h1>
+								<p id="client-subtitle"></p>
+							</div>
+						</div>
+						<div class="profile-actions">
+							<button class="button button--secondary" type="button" data-open-modal="schedule-modal">
+								<span class="fa fa-calendar-plus-o"></span> Programar seguimiento</button
+							><button class="button button--primary" type="button" data-open-modal="visit-modal">
+								<span class="fa fa-check"></span> Registrar visita
+							</button>
+						</div>
+					</section>
+					<section class="profile-information-grid">
+						<section class="panel profile-information">
+							<header class="profile-information__header">
+								<span class="fa fa-info-circle"></span>
+								<h2>Información Cliente</h2>
+							</header>
+							<div class="profile-information__content" id="client-information"></div>
+						</section>
+						<aside class="panel profile-location">
+							<header class="profile-information__header">
+								<span class="fa fa-map-marker"></span>
+								<h2>Ubicación</h2>
+							</header>
+							<div class="profile-location__map">
+								<iframe
+									id="maps-frame"
+									title="Mapa de ubicación del cliente"
+									loading="lazy"
+									referrerpolicy="no-referrer-when-downgrade"
+								></iframe>
+							</div>
+							<a class="button button--secondary profile-location__link" id="maps-link" target="_blank" rel="noopener"
+								><span class="fa fa-external-link"></span> Abrir en Google Maps</a
+							>
+						</aside>
+					</section>
+					<section class="panel client-cycle-header" id="client-cycle-header"></section>
+					<section class="panel profile-workspace">
+						<div class="tab-list" role="tablist">
+							<button class="tab-button is-active" data-tab="reminders" role="tab">Recordatorios</button
+							><button class="tab-button" data-tab="programming" role="tab">Programación</button
+							><button class="tab-button" data-tab="notes" role="tab">Notas</button
+							><button class="tab-button" data-tab="schedule" role="tab">Horario de atención</button
+							><button class="tab-button" data-tab="history" role="tab">Historial de visitas</button>
+						</div>
+						<div class="tab-panel" id="tab-content"></div>
+					</section>
+					<footer class="app-footer">Creado por Jean Jara</footer>
+				</main>
+			</div>
+		</div>
+		<div class="toast-region" id="toast-region"></div>
+		<div class="modal-backdrop" id="visit-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true">
+				<header class="flow-modal__header">
+					<h2>Registrar visita</h2>
+					<button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times"></span>
+					</button>
+				</header>
+				<form class="flow-modal__body" id="visit-form">
+					<div class="form-grid">
+						<div class="assigned-location" id="visit-assigned-location">
+							<span class="field-label">Ubicación asignada</span><strong id="visit-location"></strong>
+						</div>
+						<label
+							><span class="field-label">Fecha</span
+							><input class="field-input" id="visit-date" type="date" value="2026-06-16" /></label
+						><label
+							><span class="field-label">Hora</span
+							><input class="field-input" id="visit-time" type="time" value="10:30" /></label
+						><label
+							><span class="field-label">Tipo de actividad</span
+							><select class="field-select" id="visit-type">
+								<option>Visita registrada</option>
+								<option>Visita médica</option>
+								<option>Visita de seguimiento</option>
+							</select></label
+						><label
+							><span class="field-label">Resultado</span
+							><select class="field-select" id="visit-result">
+								<option>Contacto realizado</option>
+								<option>Sin contacto</option>
+							</select></label
+						><label class="checkbox-field"
+							><input id="visit-supervised" type="checkbox" /> <span>Visita supervisada</span></label
+						><label class="is-wide"
+							><span class="field-label">Comentario breve</span
+							><textarea class="field-textarea" id="visit-note" placeholder="Resumen de la visita"></textarea>
+						</label>
+					</div>
+					<footer class="flow-modal__footer">
+						<button class="button button--secondary" type="button" data-close-modal>Cancelar</button
+						><button class="button button--primary" type="submit">Guardar visita</button>
+					</footer>
+				</form>
+			</section>
+		</div>
+		<div class="modal-backdrop" id="note-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true">
+				<header class="flow-modal__header">
+					<h2 id="note-modal-title">Nueva nota</h2>
+					<button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times"></span>
+					</button>
+				</header>
+				<form class="flow-modal__body" id="note-form">
+					<div class="form-grid">
+						<label class="is-wide"
+							><span class="field-label">Nombre de la nota</span
+							><input class="field-input" id="note-title" required /></label
+						><label
+							><span class="field-label">Fecha de ingreso</span
+							><input class="field-input" id="note-added" type="date" value="2026-06-16" required /></label
+						><label class="is-wide"
+							><span class="field-label">Nota</span><textarea class="field-textarea" id="note-text" required></textarea>
+						</label>
+					</div>
+					<footer class="flow-modal__footer">
+						<button class="button button--secondary" type="button" data-close-modal>Cancelar</button
+						><button class="button button--primary" type="submit">Guardar nota</button>
+					</footer>
+				</form>
+			</section>
+		</div>
+		<div class="modal-backdrop" id="reminder-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true">
+				<header class="flow-modal__header">
+					<h2 id="reminder-modal-title">Nuevo recordatorio</h2>
+					<button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times"></span>
+					</button>
+				</header>
+				<form class="flow-modal__body" id="reminder-form">
+					<div class="form-grid">
+						<label class="is-wide"
+							><span class="field-label">Nombre</span><input class="field-input" id="reminder-title" required /></label
+						><label
+							><span class="field-label">Prioridad</span
+							><select class="field-select" id="reminder-priority">
+								<option>Urgente</option>
+								<option>Alta</option>
+								<option selected>Normal</option>
+							</select></label
+						><label
+							><span class="field-label">Fecha de ingreso</span
+							><input class="field-input" id="reminder-added" type="date" value="2026-06-16" required /></label
+						><label class="is-wide"
+							><span class="field-label">Fecha de término</span
+							><input class="field-input" id="reminder-due" type="date" value="2026-06-30" required /></label
+						><label class="is-wide"
+							><span class="field-label">Recordatorio</span
+							><textarea class="field-textarea" id="reminder-text" required></textarea>
+						</label>
+					</div>
+					<footer class="flow-modal__footer">
+						<button class="button button--secondary" type="button" data-close-modal>Cancelar</button
+						><button class="button button--primary" type="submit">Guardar recordatorio</button>
+					</footer>
+				</form>
+			</section>
+		</div>
+		<div class="modal-backdrop" id="attention-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true">
+				<header class="flow-modal__header">
+					<h2 id="attention-modal-title">Agregar horario</h2>
+					<button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times"></span>
+					</button>
+				</header>
+				<form class="flow-modal__body" id="attention-form">
+					<div class="form-grid">
+						<label
+							><span class="field-label">Día</span
+							><select class="field-select" id="attention-day">
+								<option>Lunes</option>
+								<option>Martes</option>
+								<option>Miércoles</option>
+								<option>Jueves</option>
+								<option>Viernes</option>
+							</select></label
+						><label
+							><span class="field-label">Hora de inicio</span
+							><input class="field-input" id="attention-start" type="time" value="09:00" required /></label
+						><label class="is-wide"
+							><span class="field-label">Hora de término</span
+							><input class="field-input" id="attention-end" type="time" value="13:00" required
+						/></label>
+					</div>
+					<footer class="flow-modal__footer">
+						<button class="button button--danger" id="delete-attention" type="button" hidden>Eliminar horario</button
+						><button class="button button--secondary" type="button" data-close-modal>Cancelar</button
+						><button class="button button--primary" type="submit">Guardar horario</button>
+					</footer>
+				</form>
+			</section>
+		</div>
+		<div class="modal-backdrop" id="schedule-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true">
+				<header class="flow-modal__header">
+					<h2>Programar seguimiento</h2>
+					<button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times"></span>
+					</button>
+				</header>
+				<form class="flow-modal__body" id="schedule-form">
+					<div class="form-grid">
+						<label
+							><span class="field-label">Fecha</span
+							><input class="field-input" id="schedule-date" type="date" value="2026-06-20" /></label
+						><label
+							><span class="field-label">Hora</span
+							><input class="field-input" id="schedule-time" type="time" value="10:00" /></label
+						><label class="is-wide"
+							><span class="field-label">Nota</span
+							><textarea class="field-textarea" id="schedule-note" placeholder="Objetivo del compromiso"></textarea>
+						</label>
+					</div>
+					<footer class="flow-modal__footer">
+						<button class="button button--secondary" type="button" data-close-modal>Cancelar</button
+						><button class="button button--primary" type="submit">Guardar seguimiento</button>
+					</footer>
+				</form>
+			</section>
+		</div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/client-detail.js"></script>
+	</body>
+</html>

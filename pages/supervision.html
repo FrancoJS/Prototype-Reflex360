@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Resumen de equipo del Supervisor en Reflex 360" />
+		<title>Reflex 360 | Equipo</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/dashboard.css" />
+		<link rel="stylesheet" href="../styles/pages/supervision.css" />
+	</head>
+	<body class="app-page" data-page="supervision">
+		<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+				<div class="sidebar__brand">
+					<a href="supervision.html"
+						><span class="brand-mark" aria-hidden="true">R</span><span class="sidebar__brand-text">REFLEX 360</span></a
+					>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large" aria-hidden="true">MR</span>
+					<div class="sidebar__profile-copy"><strong>Martín Reyes</strong><span>Supervisor</span></div>
+				</div>
+				<nav class="sidebar__nav" aria-label="Módulos del Supervisor">
+					<a class="nav-item is-active" href="supervision.html" aria-current="page"
+						><span class="nav-item__icon fa fa-dashboard" aria-hidden="true"></span
+						><span class="nav-item__text">Resumen equipo</span></a
+					>
+					<a class="nav-item" href="supervisor-requests.html"
+						><span class="nav-item__icon fa fa-file-text-o" aria-hidden="true"></span
+						><span class="nav-item__text">Solicitudes</span></a
+					>
+				</nav>
+				<div class="sidebar__footer">
+					<button class="nav-item nav-item--button" type="button" id="reset-demo">
+						<span class="nav-item__icon fa fa-refresh" aria-hidden="true"></span
+						><span class="nav-item__text">Reiniciar demo</span>
+					</button>
+				</div>
+			</aside>
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir navegación">
+							<span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider" aria-hidden="true"></span
+							><span class="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+				</header>
+				<main class="main-content" id="main-content">
+					<div class="page-heading">
+						<div>
+							<p class="eyebrow">Equipo a cargo</p>
+							<h1>Resumen de equipo</h1>
+							<p>Consulta el avance del ciclo, prioriza la cartera y acompaña el trabajo de tus visitadores.</p>
+						</div>
+					</div>
+					<section class="cycle-summary panel" aria-labelledby="team-metrics-title">
+						<header class="cycle-summary__header">
+							<div>
+								<p class="eyebrow">Avance consolidado</p>
+								<h2 id="team-metrics-title">Metas de contacto</h2>
+							</div>
+							<div class="cycle-summary__actions"><span class="cycle-summary__cycle-end"><span class="fa fa-calendar-check-o" aria-hidden="true"></span> Finaliza el 30 de junio de 2026</span><div class="place-filter" role="group" aria-label="Filtrar indicadores por lugar"><span>Lugar:</span><button class="segment-button is-active" type="button" data-place-filter="Todos" aria-pressed="true">Todo</button><button class="segment-button" type="button" data-place-filter="Consulta" aria-pressed="false">Consulta</button><button class="segment-button" type="button" data-place-filter="Farmacia" aria-pressed="false">Farmacia</button></div></div>
+						</header>
+						<div class="cycle-summary__primary" id="team-primary-metrics"></div>
+						<div class="cycle-summary__secondary" id="team-secondary-metrics"></div>
+					</section>
+					<section class="panel team-panel" id="equipo" aria-labelledby="team-title">
+						<header class="panel__header">
+							<div>
+								<p class="eyebrow">Subordinados</p>
+								<h2 id="team-title">Seguimiento del equipo</h2>
+								<p class="panel__description">Indicadores del ciclo vigente por visitador.</p>
+							</div>
+						</header>
+						<div class="team-table-controls">
+							<label class="search-field"><span class="material-icon fa fa-search"></span><span class="sr-only">Buscar visitador</span><input class="field-input" id="team-search" type="search" placeholder="Buscar por nombre, RUT o zona" /></label>
+						</div>
+						<div class="team-table">
+							<div class="team-table__head">
+								<span>Visitador</span><button class="team-sort-button" type="button" id="team-coverage-sort" aria-label="Ordenar por cobertura" aria-pressed="false">Cobertura <span class="fa fa-sort" aria-hidden="true"></span></button><span>Realizados / objetivo</span><span>Pendientes</span
+								><span>Revisitas</span><span>Supervisadas</span><span></span>
+							</div>
+							<div id="team-list"></div>
+						</div>
+						<nav class="team-pagination" id="team-pagination" aria-label="Paginación del equipo"></nav>
+					</section>
+					<footer class="app-footer">Creado por Jean Jara</footer>
+				</main>
+			</div>
+		</div>
+		<div class="toast-region" id="toast-region" aria-live="polite"></div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/supervision.js"></script>
+	</body>
+</html>

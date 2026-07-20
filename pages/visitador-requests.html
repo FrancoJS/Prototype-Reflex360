@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reflex 360 | Solicitudes</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/dashboard.css" />
+		<link rel="stylesheet" href="../styles/pages/flow.css" />
+	</head>
+	<body class="app-page">
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar">
+				<div class="sidebar__brand">
+					<a href="dashboard.html"><span class="brand-mark">R</span><span class="sidebar__brand-text">REFLEX 360</span></a>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large">LM</span>
+					<div class="sidebar__profile-copy"><strong>Lucía Morales</strong><span>Visitador médico</span></div>
+				</div>
+				<nav class="sidebar__nav">
+					<a class="nav-item" href="dashboard.html"
+						><span class="nav-item__icon fa fa-dashboard"></span><span class="nav-item__text">Resumen</span></a
+					><a class="nav-item" href="clients.html"
+						><span class="nav-item__icon fa fa-users"></span><span class="nav-item__text">Clientes</span></a
+					><a class="nav-item" href="schedule.html"
+						><span class="nav-item__icon fa fa-calendar"></span><span class="nav-item__text">Programación</span></a
+					><a class="nav-item" href="contacts.html"
+						><span class="nav-item__icon fa fa-calendar-check-o"></span
+						><span class="nav-item__text">Contactos realizados</span></a
+					><a class="nav-item is-active" href="visitador-requests.html" aria-current="page"
+						><span class="nav-item__icon fa fa-file-text-o"></span><span class="nav-item__text">Solicitudes</span></a
+					><a class="nav-item" href="reports.html"
+						><span class="nav-item__icon fa fa-download"></span><span class="nav-item__text">Reportes</span></a
+					>
+				</nav>
+				<div class="sidebar__footer">
+					<a class="nav-item" href="coming-soon.html?module=Mi%20perfil"
+						><span class="nav-item__icon fa fa-user"></span><span class="nav-item__text">Mi perfil</span></a
+					><button class="nav-item nav-item--button" type="button" id="reset-demo">
+						<span class="nav-item__icon fa fa-refresh"></span><span class="nav-item__text">Reiniciar demo</span>
+					</button>
+				</div>
+			</aside>
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir navegación">
+							<span class="hamburger"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider"></span
+							><span class="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+				</header>
+				<main class="main-content">
+					<div class="page-heading page-heading--actions">
+						<div>
+							<p class="eyebrow">Cardex asignado</p>
+							<h1>Solicitudes</h1>
+							<p>Envía una solicitud de alta, baja o modificación para revisión del supervisor.</p>
+						</div>
+						<div class="request-page-actions"><button class="button button--primary" id="new-request" type="button"><span class="fa fa-plus"></span> Nueva solicitud</button><div class="segmented-control" aria-label="Vista de solicitudes"><button class="is-active" type="button" data-request-scope="pending">Pendientes</button><button type="button" data-request-scope="history">Historial</button></div></div>
+					</div>
+					<section class="panel visitador-requests-panel" aria-labelledby="request-list-title">
+						<header class="panel__header request-list-header">
+							<div>
+								<p class="eyebrow"></p>
+								<h2 id="request-list-title">Historial de solicitudes</h2>
+							</div>
+							<span class="badge badge--warning" id="request-count"></span>
+						</header>
+						<div class="data-table request-table">
+							<div class="data-table__head request-table-row">
+								<span>Tipo</span><span>Cliente</span><span>Fecha</span><span>Estado</span><span>Detalle</span>
+							</div>
+							<div id="visitador-request-list"></div>
+						</div>
+						<nav class="table-pagination" id="requests-pagination" aria-label="Paginación de solicitudes"></nav>
+					</section>
+					<footer class="app-footer">Creado por Jean Jara</footer>
+				</main>
+			</div>
+		</div>
+		<div class="toast-region" id="toast-region" aria-live="polite"></div>
+		<div class="modal-backdrop" id="request-modal" hidden>
+			<section class="panel flow-modal" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+				<header class="flow-modal__header">
+					<h2 id="request-modal-title">Nueva solicitud</h2>
+					<button class="icon-button" type="button" data-close-modal aria-label="Cerrar">
+						<span class="fa fa-times"></span>
+					</button>
+				</header>
+				<form class="flow-modal__body" id="visitador-request-form">
+					<div class="form-grid">
+						<label
+							><span class="field-label">Tipo de solicitud</span
+							><select class="field-select" id="request-type" required>
+								<option value="Alta">Alta de cliente</option>
+								<option value="Baja">Baja de cliente</option>
+								<option value="Modificación">Modificación de cliente</option>
+							</select></label
+						><label
+							><span class="field-label">Nombre completo</span
+							><input class="field-input" id="request-client-name" required /></label
+						><label
+							><span class="field-label">RUT</span
+							><input class="field-input" id="request-client-rut" placeholder="12.345.678-9" required /></label
+						><label
+							><span class="field-label">Lugar</span
+							><select class="field-select" id="request-place">
+								<option>Consulta</option>
+								<option>Farmacia</option>
+							</select></label
+						>
+					</div>
+					<div id="request-type-fields"></div>
+					<footer class="flow-modal__footer">
+						<button class="button button--secondary" type="button" data-close-modal>Cancelar</button
+						><button class="button button--primary" type="submit">Enviar solicitud</button>
+					</footer>
+				</form>
+			</section>
+		</div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/supervision-context.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/visitador-requests.js"></script>
+	</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reflex 360 | Cartera supervisada</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/dashboard.css" />
+		<link rel="stylesheet" href="../styles/pages/flow.css" />
+		<link rel="stylesheet" href="../styles/pages/supervision.css" />
+	</head>
+	<body class="app-page is-supervision-mode">
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar">
+				<div class="sidebar__brand">
+					<a href="supervision.html"><span class="brand-mark">R</span><span class="sidebar__brand-text">REFLEX 360</span></a>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large">MR</span>
+					<div class="sidebar__profile-copy"><strong>Martín Reyes</strong><span>Supervisor</span></div>
+				</div>
+				<nav class="sidebar__nav">
+					<a class="nav-item is-active" id="supervised-summary-link" href="#" aria-current="page"
+						><span class="nav-item__icon fa fa-dashboard"></span><span class="nav-item__text">Resumen</span></a
+					><a class="nav-item" id="supervised-clients-link" href="#"
+						><span class="nav-item__icon fa fa-users"></span><span class="nav-item__text">Clientes</span></a
+					><a class="nav-item" id="supervised-schedule-link" href="#"
+						><span class="nav-item__icon fa fa-calendar"></span><span class="nav-item__text">Programación</span></a
+					><a class="nav-item" id="supervised-contacts-link" href="#"
+						><span class="nav-item__icon fa fa-calendar-check-o"></span><span class="nav-item__text">Contactos realizados</span></a
+					><a class="nav-item" id="supervised-requests-link" href="#"
+						><span class="nav-item__icon fa fa-file-text-o"></span><span class="nav-item__text">Solicitudes</span></a
+					><a class="nav-item" id="supervised-reports-link" href="#"
+						><span class="nav-item__icon fa fa-download"></span><span class="nav-item__text">Reportes</span></a
+					><a class="nav-item" id="back-to-team-link" href="supervision.html"
+						><span class="nav-item__icon fa fa-arrow-left"></span><span class="nav-item__text">Volver al equipo</span></a
+					>
+				</nav>
+			</aside>
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir navegación">
+							<span class="hamburger"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider"></span
+							><span class="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+				</header>
+				<main class="main-content" id="main-content">
+					<section class="supervision-banner" id="supervision-banner"></section>
+					<div class="page-heading observed-heading">
+						<span class="avatar avatar--large" id="observed-initials">LM</span>
+						<div>
+							<p class="eyebrow">Cartera supervisada</p>
+							<h1 id="observed-title">Resumen de visitador</h1>
+							<p id="observed-rut"></p>
+						</div>
+					</div>
+					<section class="cycle-summary panel">
+						<header class="cycle-summary__header">
+							<div>
+								<p class="eyebrow">Avance del ciclo</p>
+								<h2>Metas de contacto</h2>
+							</div>
+							<span class="cycle-summary__cycle-end"><span class="fa fa-lock"></span> Solo lectura</span>
+						</header>
+						<div class="cycle-summary__primary" id="observed-primary-metrics"></div>
+						<div class="cycle-summary__secondary" id="observed-secondary-metrics"></div>
+					</section>
+					<section class="cardex-section panel" aria-labelledby="observed-cardex-title">
+						<header class="panel__header cardex-section__header">
+							<div>
+								<p class="eyebrow">Cardex asignado</p>
+								<h2 id="observed-cardex-title">Frecuencias</h2>
+								<p class="panel__description">Seis ciclos anteriores y avance del ciclo vigente.</p>
+							</div>
+						</header>
+						<div class="cardex-controls" aria-label="Filtros del cardex">
+							<label class="search-field"
+								><span class="material-icon fa fa-search"></span><span class="sr-only">Buscar Cliente por nombre</span
+								><input
+									class="field-input"
+									id="observed-cardex-search"
+									type="search"
+									placeholder="Buscar por nombre" /></label
+							><label
+								><span class="sr-only">Filtrar por categoría</span
+								><select class="field-select" id="observed-cardex-category">
+									<option value="Todas">Todas las categorías</option>
+									<option value="VIP">Categoría VIP</option>
+									<option value="A">Categoría A</option>
+								</select></label
+							>
+						</div>
+						<div class="cardex-table">
+							<div class="cardex-table__header">
+								<span>Nombre</span><span>Categoría</span><span>C3 2025</span><span>C4 2025</span><span>C5 2025</span
+								><span>C6 2025</span><span>C1 2026</span><span>C2 2026</span><span class="is-current">C3 2026</span
+								><span>Total visitas</span>
+							</div>
+							<div class="cardex-list" id="observed-cardex-list"></div>
+						</div>
+						<nav class="cardex-pagination" id="observed-cardex-pagination" aria-label="Paginación de frecuencias"></nav>
+					</section>
+					<footer class="app-footer">Creado por Jean Jara</footer>
+				</main>
+			</div>
+		</div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/visitador.js"></script>
+	</body>
+</html>

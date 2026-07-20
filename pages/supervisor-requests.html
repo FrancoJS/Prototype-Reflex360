@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reflex 360 | Solicitudes</title>
+		<link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="../styles/tokens.css" />
+		<link rel="stylesheet" href="../styles/base.css" />
+		<link rel="stylesheet" href="../styles/layout.css" />
+		<link rel="stylesheet" href="../styles/components.css" />
+		<link rel="stylesheet" href="../styles/pages/dashboard.css" />
+		<link rel="stylesheet" href="../styles/pages/flow.css" />
+		<link rel="stylesheet" href="../styles/pages/supervision.css" />
+	</head>
+	<body class="app-page">
+		<div class="app-shell" id="app-shell">
+			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<aside class="sidebar" id="sidebar">
+				<div class="sidebar__brand">
+					<a href="supervision.html"><span class="brand-mark">R</span><span class="sidebar__brand-text">REFLEX 360</span></a>
+				</div>
+				<div class="sidebar__profile">
+					<span class="avatar avatar--large">MR</span>
+					<div class="sidebar__profile-copy"><strong>Martín Reyes</strong><span>Supervisor</span></div>
+				</div>
+				<nav class="sidebar__nav">
+					<a class="nav-item" href="supervision.html"
+						><span class="nav-item__icon fa fa-dashboard"></span><span class="nav-item__text">Resumen equipo</span></a
+					><a class="nav-item is-active" href="supervisor-requests.html" aria-current="page"
+						><span class="nav-item__icon fa fa-file-text-o"></span><span class="nav-item__text">Solicitudes</span></a
+					>
+				</nav>
+				<div class="sidebar__footer">
+					<button class="nav-item nav-item--button" type="button" id="reset-demo">
+						<span class="nav-item__icon fa fa-refresh"></span><span class="nav-item__text">Reiniciar demo</span>
+					</button>
+				</div>
+			</aside>
+			<div class="app-frame">
+				<header class="topbar">
+					<div class="topbar__left">
+						<button class="icon-button" id="sidebar-toggle" type="button" aria-label="Abrir navegación">
+							<span class="hamburger"><i></i><i></i><i></i></span>
+						</button>
+						<div class="topbar__context">
+							<span class="topbar__company">Laboratorios Andina</span><span class="topbar__divider"></span
+							><span class="cycle-pill">Ciclo C3 2026</span>
+						</div>
+					</div>
+				</header>
+				<main class="main-content">
+					<div class="page-heading">
+						<div>
+							<p class="eyebrow">Gestión del equipo</p>
+							<h1>Solicitudes</h1>
+							<p>Revisa y resuelve solicitudes de alta, baja o modificación de Clientes enviadas por tus subordinados.</p>
+						</div>
+					</div>
+					<section class="panel supervisor-summary-list" aria-labelledby="requests-title">
+						<header class="panel__header">
+							<div>
+								<p class="eyebrow" id="requests-eyebrow">Pendientes de revisión</p>
+								<h2 id="requests-title">Solicitudes de Clientes</h2>
+							</div>
+							<div class="segmented-control request-scope"><button class="is-active" type="button" data-request-scope="pending">Pendientes</button><button type="button" data-request-scope="history">Historial</button></div>
+						</header>
+						<div class="request-controls"><label><span class="sr-only">Filtrar por tipo</span><select class="field-select" id="request-type-filter"><option value="Todos">Todos los tipos</option><option value="Alta">Altas</option><option value="Baja">Bajas</option><option value="Modificación">Modificaciones</option></select></label><label id="request-status-filter-wrap" hidden><span class="sr-only">Filtrar historial por estado</span><select class="field-select" id="request-status-filter"><option value="Todos">Aprobadas y rechazadas</option><option value="Aprobada">Aprobadas</option><option value="Rechazada">Rechazadas</option></select></label><span class="badge badge--warning" id="request-count"></span></div>
+						<div id="supervisor-requests"></div>
+					</section>
+					<footer class="app-footer">Creado por Jean Jara</footer>
+				</main>
+			</div>
+		</div>
+		<div class="toast-region" id="toast-region" aria-live="polite"></div>
+		<div class="modal-backdrop" id="request-detail-modal" hidden><section class="panel flow-modal request-detail-modal" role="dialog" aria-modal="true" aria-labelledby="request-detail-title"><header class="flow-modal__header"><h2 id="request-detail-title">Detalle de solicitud</h2><button class="icon-button" type="button" data-close-request-modal aria-label="Cerrar"><span class="fa fa-times"></span></button></header><div class="flow-modal__body" id="request-detail-content"></div><footer class="flow-modal__footer"><button class="button button--secondary" type="button" data-close-request-modal>Cerrar</button></footer></section></div>
+		<div class="modal-backdrop" id="request-reject-modal" hidden><section class="panel flow-modal" role="dialog" aria-modal="true" aria-labelledby="request-reject-title"><header class="flow-modal__header"><h2 id="request-reject-title">Rechazar solicitud</h2><button class="icon-button" type="button" data-close-reject-modal aria-label="Cerrar"><span class="fa fa-times"></span></button></header><form class="flow-modal__body" id="request-reject-form"><label><span class="field-label">Motivo de rechazo</span><textarea class="field-textarea" id="request-rejection-reason" required placeholder="Indica qué dato debe corregir el visitador."></textarea></label><footer class="flow-modal__footer"><button class="button button--secondary" type="button" data-close-reject-modal>Cancelar</button><button class="button button--primary" type="submit">Rechazar solicitud</button></footer></form></section></div>
+		<script src="../scripts/mock-data.js"></script>
+		<script src="../scripts/session.js"></script>
+		<script src="../scripts/navigation.js"></script>
+		<script src="../scripts/pages/supervisor-requests.js"></script>
+	</body>
+</html>
