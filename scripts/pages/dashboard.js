@@ -44,7 +44,7 @@
 	function renderCycleSummary(data) {
 		var metrics = data.metrics;
 		var primaryCards = [
-			{ label: 'Cobertura', value: metrics.coverage + '%', detail: metrics.completed + ' de ' + metrics.target + ' contactos objetivo', icon: 'fa-bar-chart', modifier: 'is-coverage' },
+			{ label: 'Cobertura', value: metrics.coverage + '%', detail: metrics.completed + ' de ' + metrics.target + ' contactos objetivo', progress: metrics.coverage, icon: 'fa-bar-chart', modifier: 'is-coverage' },
 			{ label: 'Contactos realizados', value: metrics.completed, icon: 'fa-check-circle-o', modifier: '' },
 			{ label: 'Contactos objetivo', value: metrics.target, icon: 'fa-bullseye', modifier: '' },
 			{ label: 'Contactos pendientes', value: metrics.pending, icon: 'fa-calendar-times-o', modifier: 'is-pending' },
@@ -58,7 +58,7 @@
 		byId('cycle-primary-metrics').setAttribute('aria-busy', 'false');
 		byId('cycle-primary-metrics').innerHTML = primaryCards
 			.map(function (item) {
-				return "<article class='cycle-kpi " + item.modifier + "'><span class='cycle-kpi__label'>" + item.label + "</span><div class='cycle-kpi__value'><strong>" + item.value + "</strong>" + (item.detail ? "<small class='cycle-kpi__detail'>" + item.detail + "</small>" : '') + "</div><span class='cycle-kpi__icon fa " + item.icon + "' aria-hidden='true'></span></article>";
+				return "<article class='cycle-kpi " + item.modifier + "'><span class='cycle-kpi__label'>" + item.label + "</span><div class='cycle-kpi__value'><strong>" + item.value + "</strong>" + (item.detail ? "<small class='cycle-kpi__detail'>" + item.detail + "</small>" : '') + "</div>" + (typeof item.progress === 'number' ? "<div class='cycle-kpi__progress' role='progressbar' aria-label='Cobertura del ciclo' aria-valuemin='0' aria-valuemax='100' aria-valuenow='" + item.progress + "'><span style='width: " + item.progress + "%'></span></div>" : '') + "<span class='cycle-kpi__icon fa " + item.icon + "' aria-hidden='true'></span></article>";
 			})
 			.join('');
 		byId('cycle-secondary-metrics').setAttribute('aria-busy', 'false');

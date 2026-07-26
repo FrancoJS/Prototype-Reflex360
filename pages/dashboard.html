@@ -11,11 +11,12 @@
 		<link rel="stylesheet" href="../styles/layout.css" />
 		<link rel="stylesheet" href="../styles/components.css" />
 		<link rel="stylesheet" href="../styles/pages/dashboard.css" />
+		<link rel="stylesheet" href="../styles/pages/dashboard-redesign.css" />
 	</head>
 	<body class="app-page" data-page="dashboard">
 		<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 		<div class="app-shell" id="app-shell">
-			<div class="mobile-scrim" data-close-sidebar hidden></div>
+			<div class="mobile-scrim" data-close-sidebar></div>
 			<aside class="sidebar" id="sidebar" aria-label="Navegación principal">
 				<div class="sidebar__brand">
 					<a href="dashboard.html" aria-label="Ir a Resumen de Reflex 360"
@@ -105,17 +106,17 @@
 					</div>
 				</header>
 
-				<main class="main-content" id="main-content">
-					<div class="page-heading">
+				<main class="main-content dashboard-content" id="main-content">
+					<header class="page-heading dashboard-heading">
 						<div>
 							<p class="eyebrow">Ciclo vigente</p>
 							<h1>Resumen</h1>
 							<p>Revisa el avance del ciclo y consulta tu cardex para planificar la jornada.</p>
 						</div>
-					</div>
+					</header>
 
-					<section class="cycle-summary panel" aria-labelledby="cycle-summary-title">
-						<header class="cycle-summary__header">
+					<section class="cycle-summary cycle-command" aria-labelledby="cycle-summary-title">
+						<header class="cycle-summary__header cycle-command__header">
 							<div>
 								<p class="eyebrow">Avance del ciclo</p>
 								<h2 id="cycle-summary-title">Metas de contacto</h2>
@@ -137,24 +138,14 @@
 								</div>
 							</div>
 						</header>
-						<div class="cycle-summary__primary" id="cycle-primary-metrics" aria-busy="true"></div>
-						<div class="cycle-summary__secondary" id="cycle-secondary-metrics" aria-busy="true"></div>
+						<div class="cycle-command__metrics">
+							<div class="cycle-summary__primary" id="cycle-primary-metrics" aria-busy="true"></div>
+							<div class="cycle-summary__secondary" id="cycle-secondary-metrics" aria-busy="true"></div>
+						</div>
 					</section>
 
-					<div class="follow-up-stack">
-						<section class="panel compact-panel" aria-labelledby="birthday-title">
-							<header class="compact-panel__header">
-								<div>
-									<p class="eyebrow">Próximos días</p>
-									<h2 id="birthday-title">Cumpleaños</h2>
-								</div>
-							</header>
-							<div id="birthday-list"></div>
-							<footer class="compact-panel__footer">
-								<button class="text-link modal-trigger" type="button" data-open-modal="birthday-modal">Ver todos</button>
-							</footer>
-						</section>
-						<section class="panel compact-panel" aria-labelledby="reminders-title">
+					<section class="follow-up-stack attention-board" aria-label="Seguimiento del ciclo">
+						<section class="compact-panel attention-section attention-section--reminders" aria-labelledby="reminders-title">
 							<header class="compact-panel__header">
 								<div>
 									<p class="eyebrow">Seguimiento</p>
@@ -166,9 +157,21 @@
 								<button class="text-link modal-trigger" type="button" data-open-modal="reminders-modal">Ver todos</button>
 							</footer>
 						</section>
-					</div>
+						<section class="compact-panel attention-section attention-section--birthdays" aria-labelledby="birthday-title">
+							<header class="compact-panel__header">
+								<div>
+									<p class="eyebrow">Próximos días</p>
+									<h2 id="birthday-title">Cumpleaños</h2>
+								</div>
+							</header>
+							<div id="birthday-list"></div>
+							<footer class="compact-panel__footer">
+								<button class="text-link modal-trigger" type="button" data-open-modal="birthday-modal">Ver todos</button>
+							</footer>
+						</section>
+					</section>
 
-					<section class="cardex-section panel" aria-labelledby="cardex-title">
+					<section class="cardex-section panel cardex-workspace" aria-labelledby="cardex-title">
 						<header class="panel__header cardex-section__header">
 							<div>
 								<p class="eyebrow">Cardex asignado</p>
